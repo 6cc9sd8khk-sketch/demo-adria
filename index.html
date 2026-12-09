@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADRIA Estates — виллы на побережье Черногории</title>
+<meta name="description" content="Частная коллекция вилл на Адриатике: Бока-Которская, Тиват, Будва. Продажа и аренда с сопровождением.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#F3EEE6;--ink:#1F2A2E;--sea:#2E5560;--gold:#B08D57;--mut:#7B827F;--line:rgba(31,42,46,.15)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--sand);color:var(--ink);font:300 17px/1.7 Jost,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Prata,serif;font-weight:400;margin:0;line-height:1.1}
+p{margin:0}a{color:inherit}
+.w{max-width:1320px;margin:0 auto;padding:0 32px}
+.cap{font:500 12px Jost;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.lnk{font:400 13px Jost;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:6px;cursor:pointer;background:none;border-top:0;border-left:0;border-right:0;color:inherit}
+header{position:fixed;inset:0 0 auto;z-index:30;transition:.4s;color:#fff}
+header.sc{background:rgba(243,238,230,.96);color:var(--ink);backdrop-filter:blur(8px)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:86px}
+.hd nav{display:flex;gap:34px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}.hd nav a{text-decoration:none}
+.logo{font:400 26px Prata;letter-spacing:.3em;text-decoration:none;text-align:center}.logo small{display:block;font:400 9px Jost;letter-spacing:.5em;margin-top:-2px}
+.hd .r{justify-self:end;display:flex;gap:26px;align-items:center;font-size:13px;letter-spacing:.14em}
+.hero{height:100svh;min-height:640px;position:relative;color:#fff;overflow:hidden}
+.hero svg.sc{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.08);animation:zoom 14s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 40%,rgba(10,20,25,.55))}
+.hero .in{position:absolute;left:0;right:0;bottom:70px;z-index:2}
+.hero h1{font-size:clamp(46px,7.2vw,118px);max-width:1000px;letter-spacing:-.01em}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:34px;flex-wrap:wrap}
+.hero .row p{max-width:420px;opacity:.9}
+.search{display:flex;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.3)}
+.search label{padding:14px 22px;border-right:1px solid rgba(255,255,255,.25);font-size:11px;letter-spacing:.2em;text-transform:uppercase;display:grid;gap:2px}
+.search select{background:none;border:0;color:#fff;font:400 16px Jost;outline:none;padding:0;cursor:pointer}.search select option{color:#000}
+.search button{background:#fff;color:var(--ink);border:0;padding:0 30px;font:500 12px Jost;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+section{padding:140px 0}
+.intro{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:start}
+.intro h2{font-size:clamp(34px,4vw,58px)}
+.intro .t{display:grid;gap:24px;color:#4A5558}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:50px;border-top:1px solid var(--line)}
+.nums div{padding:26px 0}.nums b{font:400 48px Prata;display:block;color:var(--sea)}.nums span{font-size:13px;color:var(--mut);letter-spacing:.08em}
+/* коллекция */
+.coll-h{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px;gap:20px;flex-wrap:wrap}
+.coll-h h2{font-size:clamp(40px,5vw,76px)}
+.tabs{display:flex;gap:28px;flex-wrap:wrap}.tabs button{background:none;border:0;font:400 13px Jost;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);cursor:pointer;padding:6px 0;border-bottom:1px solid transparent}
+.tabs button.on{color:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 28px}
+.vl{cursor:pointer;transition:opacity .4s}.vl.hide{display:none}
+.vl .im{aspect-ratio:4/5;overflow:hidden;position:relative;margin-bottom:18px}
+.vl .im svg{width:100%;height:100%;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.vl:hover .im svg{transform:scale(1.06)}
+.vl .tag{position:absolute;left:16px;top:16px;background:var(--sand);font:500 11px Jost;letter-spacing:.2em;text-transform:uppercase;padding:6px 12px}
+.vl .ln{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.vl h3{font-size:28px}.vl .pr{font:400 18px Prata;color:var(--sea);white-space:nowrap}
+.vl .meta{font-size:14px;color:var(--mut);margin-top:6px;letter-spacing:.04em}
+.grid .vl:nth-child(3n+2){margin-top:70px}
+/* модалка */
+.md{position:fixed;inset:0;z-index:50;background:var(--sand);overflow:auto;opacity:0;pointer-events:none;transition:opacity .5s}
+.md.op{opacity:1;pointer-events:auto}
+.md .x{position:fixed;right:28px;top:22px;z-index:2;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--sand);font-size:22px;cursor:pointer}
+.md .top{display:grid;grid-template-columns:1.4fr 1fr;min-height:100svh}
+.md .gal{position:relative;background:#ddd;min-height:60vh}.md .gal svg{position:absolute;inset:0;width:100%;height:100%}
+.md .gal .nv{position:absolute;bottom:24px;left:24px;display:flex;gap:8px;z-index:2}
+.md .gal .nv button{width:12px;height:12px;border-radius:50%;border:1px solid #fff;background:none;cursor:pointer;padding:0}.md .gal .nv button.on{background:#fff}
+.md .inf{padding:90px 56px 50px;display:flex;flex-direction:column;gap:22px}
+.md h2{font-size:52px}
+.spec{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.spec div{padding:16px 0;border-bottom:1px solid var(--line)}.spec span{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.mode{display:flex;border:1px solid var(--line)}.mode button{flex:1;padding:14px;background:none;border:0;font:400 12px Jost;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}.mode button.on{background:var(--ink);color:#fff}
+.calc{display:grid;gap:12px;font-size:15px}
+.calc input[type=range]{width:100%;accent-color:var(--sea)}
+.calc .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}.calc .tot b{font:400 34px Prata;color:var(--sea)}
+.bigbtn{background:var(--ink);color:#fff;border:0;padding:20px;font:500 12px Jost;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;text-align:center;text-decoration:none;display:block}
+.bigbtn:hover{background:var(--sea)}
+/* места */
+.places{background:var(--ink);color:#E8E2D8}
+.places .w{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.map{position:relative}.map svg{width:100%;display:block}
+.pin{cursor:pointer}.pin circle.o{transition:r .3s}.pin:hover circle.o,.pin.on circle.o{r:16}
+.pin.on circle.i{fill:var(--gold)}
+.plist{display:grid}.plist button{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:baseline;text-align:left;background:none;border:0;border-top:1px solid rgba(255,255,255,.12);padding:24px 0;color:inherit;font:inherit;cursor:pointer;opacity:.5;transition:opacity .3s}
+.plist button.on,.plist button:hover{opacity:1}.plist h3{font-size:30px}.plist small{font-size:13px;color:var(--gold);letter-spacing:.1em}
+.plist p{grid-column:2/4;max-height:0;overflow:hidden;transition:max-height .5s;color:#A9A398;font-size:15px}.plist button.on p{max-height:120px;margin-top:8px}
+/* сервис */
+.serv{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.serv div{padding:40px 28px 0 0;border-right:1px solid var(--line);margin-right:28px}.serv div:last-child{border:0;margin:0}
+.serv b{font:400 15px Prata;color:var(--gold)}.serv h3{font-size:24px;margin:30px 0 12px}.serv p{font-size:15px;color:#59625F}
+.quote{text-align:center;max-width:900px;margin:0 auto}.quote p{font:400 clamp(26px,3vw,40px)/1.35 Prata}.quote span{display:block;margin-top:30px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff}
+.contact .l{background:var(--sea);color:#fff;padding:80px 60px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.contact .l h2{font-size:clamp(36px,4vw,60px)}
+.contact form{padding:80px 60px;display:grid;gap:24px}
+.contact input,.contact select,.contact textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 0;font:300 17px Jost;color:var(--ink);outline:none}
+.contact input:focus,.contact textarea:focus{border-color:var(--ink)}
+.contact .err{border-color:#B44}
+.ok{display:none;padding:80px 60px;align-self:center}.ok h3{font-size:40px;margin-bottom:12px}
+footer{padding:40px 0;font-size:13px;color:var(--mut)}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:960px){.hd{grid-template-columns:1fr auto}.hd nav{display:none}.logo{text-align:left}.hd .r span{display:none}
+ .w{padding:0 20px}section{padding:90px 0}.intro,.places .w,.contact,.md .top{grid-template-columns:1fr;gap:40px}
+ .grid{grid-template-columns:1fr 1fr;gap:28px 16px}.grid .vl:nth-child(3n+2){margin-top:0}.grid .vl:nth-child(even){margin-top:40px}.vl h3{font-size:21px}.vl .ln{flex-direction:column;gap:0}
+ .serv{grid-template-columns:1fr 1fr}.serv div{border:0;margin:0}.search{flex-wrap:wrap;width:100%}.search label{flex:1 1 45%}.search button{flex:1 1 100%;padding:16px}
+ .contact .l,.contact form,.ok{padding:50px 24px}.md .inf{padding:40px 22px}.md h2{font-size:38px}.nums b{font-size:34px}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="w hd"><nav><a href="#coll">Коллекция</a><a href="#places">Локации</a><a href="#serv">Сервис</a></nav><a class="logo" href="#">ADRIA<small>ESTATES</small></a><div class="r"><span>+382 00 000 000</span><a class="lnk" href="#contact">Консультация</a></div></div></header>
+<main>
+<div class="hero">
+<svg class="sc" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9B8A0"/><stop offset=".55" stop-color="#E8C9A0"/><stop offset="1" stop-color="#F2D6B3"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5C8A93"/><stop offset="1" stop-color="#1F3E47"/></linearGradient></defs>
+<rect width="1600" height="1000" fill="url(#sky)"/><circle cx="1120" cy="470" r="90" fill="#F8E4C4" opacity=".9"/>
+<path d="M0 520 L180 380 L320 450 L470 300 L640 430 L800 350 L960 470 L1120 390 L1300 460 L1450 360 L1600 430 V620 H0Z" fill="#8E8A85" opacity=".55"/>
+<path d="M0 580 L220 470 L400 540 L560 450 L760 560 L940 500 L1160 570 L1360 500 L1600 560 V640 H0Z" fill="#5F6964" opacity=".7"/>
+<rect y="600" width="1600" height="400" fill="url(#sea)"/>
+<g stroke="#F8E4C4" stroke-width="2" opacity=".5"><path d="M1040 640h160M1000 680h240M1060 720h120M980 770h280"/></g>
+<g transform="translate(1600,0) scale(-1,1)"><path d="M0 760 L420 700 L620 720 L700 1000 H0Z" fill="#2C3530"/>
+<g fill="#F3EEE6"><rect x="140" y="640" width="260" height="70"/><rect x="200" y="600" width="160" height="44"/></g>
+<g fill="#2E3A3C"><rect x="160" y="660" width="60" height="34"/><rect x="240" y="660" width="60" height="34"/><rect x="320" y="660" width="60" height="34"/><rect x="220" y="612" width="120" height="24"/></g>
+<rect x="120" y="706" width="320" height="10" fill="#6FA3AC"/>
+<g fill="#1E2824"><path d="M470 760c-4-60 10-110 30-160 6 50 8 110-6 160z"/><path d="M520 760c0-50 14-90 34-130 2 46-6 96-20 130z"/></g></g>
+</svg>
+<div class="w in"><p class="cap" style="color:#fff;margin-bottom:22px">Бока-Которская · Тиват · Будва</p><h1>Дом у моря, который хочется передать детям</h1>
+<div class="row"><p>Частная коллекция из 24 вилл на Адриатике. Продажа и долгосрочная аренда — с юридическим сопровождением и управлением.</p>
+<form class="search" id="sr"><label>Локация<select id="sLoc"><option value="all">Все</option><option>Бока-Которская</option><option>Тиват</option><option>Будва</option></select></label><label>Формат<select id="sMode"><option value="all">Покупка и аренда</option><option value="sale">Покупка</option><option value="rent">Аренда</option></select></label><button>Найти</button></form></div></div>
+</div>
+
+<section><div class="w intro">
+<div class="rv"><p class="cap" style="margin-bottom:20px">О нас</p><h2>Мы не продаём квадратные метры. Мы подбираем место, где вы будете счастливы</h2></div>
+<div class="t rv"><p>ADRIA Estates работает с 2014 года и представляет виллы, которые мы лично проверили: от документов на землю до напора воды в душе. В коллекции нет объектов «с проблемой» — только те, в которых мы были бы готовы жить сами.</p><p>Покупателю мы показываем дома по видео или лично, сопровождаем сделку у нотариуса, помогаем с ВНЖ на основании недвижимости и берём виллу в управление, если вы приезжаете на лето.</p>
+<div class="nums"><div><b data-n="24">0</b><span>виллы в коллекции</span></div><div><b data-n="12">0</b><span>лет на рынке</span></div><div><b data-n="190">0</b><span>закрытых сделок</span></div></div></div>
+</div></section>
+
+<section id="coll" style="padding-top:0"><div class="w">
+<div class="coll-h"><h2 class="rv">Коллекция</h2><div class="tabs" id="tabs"><button class="on" data-l="all">Все</button><button data-l="Бока-Которская">Бока</button><button data-l="Тиват">Тиват</button><button data-l="Будва">Будва</button></div></div>
+<div class="grid" id="grid"></div>
+<p id="none" style="display:none;color:var(--mut);text-align:center;padding:40px">По этому запросу в коллекции пока ничего нет — оставьте заявку, и мы покажем закрытые предложения.</p>
+</div></section>
+
+<section class="places" id="places"><div class="w">
+<div class="map rv"><svg viewBox="0 0 500 420" aria-label="Карта побережья">
+<path d="M0 0H500V420H0Z" fill="#1A2427"/>
+<path d="M40 0 C60 60 30 120 80 150 C120 175 140 140 170 160 C200 180 160 220 200 240 C240 260 260 210 300 230 C340 250 320 300 370 320 C420 340 440 300 500 330 V0Z" fill="#2B3639"/>
+<path d="M170 160 C190 120 230 110 250 140 C265 165 230 175 220 195 C210 210 190 200 170 160Z" fill="#1A2427"/>
+<g id="pins"></g></svg></div>
+<div><p class="cap" style="margin-bottom:20px">Локации</p><div class="plist" id="plist"></div></div>
+</div></section>
+
+<section id="serv"><div class="w">
+<p class="cap rv" style="margin-bottom:20px">Сервис под ключ</p>
+<div class="serv rv"><div><b>I</b><h3>Подбор</h3><p>Короткий бриф, видео-просмотры и поездка на 2–3 дня с трансфером.</p></div><div><b>II</b><h3>Проверка</h3><p>Юрист проверяет землю, разрешения и обременения до задатка.</p></div><div><b>III</b><h3>Сделка</h3><p>Нотариус, переводчик, открытие счёта, регистрация права.</p></div><div><b>IV</b><h3>Управление</h3><p>Сдаём виллу в сезон, следим за домом, присылаем отчёты.</p></div></div>
+</div></section>
+
+<section style="padding-top:20px"><div class="w quote rv"><p>«Купили виллу в Тивате, не прилетая в Черногорию: три видео-просмотра, проверка юриста, сделка по доверенности. Первый раз увидели дом уже своим»</p><span>Анна и Михаил · вилла «Ливада»</span></div></section>
+
+<div class="contact" id="contact"><div class="l"><div><p class="cap" style="color:#E8D3AE;margin-bottom:20px">Консультация</p><h2>Расскажите, каким вы видите свой дом</h2></div><p style="opacity:.8">Ответим в течение дня и пришлём подборку, включая объекты, которых нет на сайте.</p></div>
+<form id="f" novalidate><input placeholder="Имя*" required><input placeholder="Телефон или WhatsApp*" required><select id="fObj"><option>Пока не выбрал(а) виллу</option></select><textarea rows="3" placeholder="Бюджет, сроки, пожелания"></textarea><button class="bigbtn">Отправить запрос</button></form>
+<div class="ok" id="ok"><p class="cap" style="margin-bottom:16px">Спасибо</p><h3>Запрос получен</h3><p>Персональный менеджер свяжется с вами в течение рабочего дня.</p></div></div>
+</main>
+<footer><div class="w"><span>© 2026 ADRIA Estates · Тиват, Черногория</span><span>Демо-проект студии noise. Компания вымышленная.</span></div></footer>
+
+<div class="md" id="md" role="dialog" aria-modal="true"><button class="x" id="mx" aria-label="Закрыть">×</button><div class="top"><div class="gal" id="mg"></div><div class="inf" id="mi"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+addEventListener('scroll',()=>$('hd').classList.toggle('sc',scrollY>60),{passive:true});
+const PAL=[['#D8C3A5','#6E8F95','#3E4F4A','#F3EEE6'],['#BFD0CF','#335F69','#59544C','#EDE6DA'],['#E4CDB0','#4C7C84','#7A6A57','#FFFFFF'],['#CBBBA8','#244852','#4F5B4E','#F0E7D8'],['#E9D9C2','#5A8C8F','#6F6253','#F7F2EA'],['#C7D3D4','#2F5058','#3B4A43','#ECE4D6']];
+function scene(i,v=0){const [sky,sea,hill,wall]=PAL[i%6];const k=(i*37+v*53)%100;
+ const hx=120+k*2,hw=260+(k%40)*3;
+ return `<svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice"><rect width="800" height="1000" fill="${sky}"/>
+ <circle cx="${560-k*2}" cy="${260+k}" r="60" fill="#fff" opacity=".45"/>
+ <path d="M0 470 L${150+k} 380 L${330+k} 440 L${520-k} 350 L800 430 V560 H0Z" fill="${hill}" opacity=".45"/>
+ <rect y="540" width="800" height="460" fill="${sea}"/>
+ ${v%2?`<path d="M0 700 L800 640 V1000 H0Z" fill="${hill}"/>
+ <rect x="${hx}" y="560" width="${hw}" height="110" fill="${wall}"/><rect x="${hx+30}" y="500" width="${hw-90}" height="64" fill="${wall}"/>
+ <g fill="#2B3436" opacity=".85">${[0,1,2,3].map(j=>`<rect x="${hx+20+j*(hw-40)/4}" y="590" width="${(hw-40)/4-14}" height="56"/>`).join('')}</g>
+ <rect x="${hx-40}" y="668" width="${hw+80}" height="14" fill="#8CC1C8"/>`:
+ `<rect x="0" y="720" width="800" height="280" fill="${wall}"/><rect x="60" y="780" width="680" height="120" fill="#7FB6BE"/>
+ <path d="M60 780h680" stroke="#fff" stroke-width="4" opacity=".6"/><g fill="${hill}"><rect x="${120+k}" y="600" width="12" height="120"/><circle cx="${126+k}" cy="590" r="46"/></g>
+ <rect x="560" y="740" width="140" height="18" fill="${hill}" opacity=".5"/>`}</svg>`}
+const V=[
+ ['Ливада','Тиват',1250000,'sale',4,320,'1 200 м²','Вилла на первой линии с причалом и видом на остров Святого Марка.'],
+ ['Мирамаре','Будва',890000,'sale',3,240,'640 м²','Современная вилла над старым городом, бесконечный бассейн.'],
+ ['Каменная гавань','Бока-Которская',2100000,'sale',5,410,'2 000 м²','Отреставрированный каменный дом XVIII века в Пераст.'],
+ ['Олива','Тиват',650,'rent',3,180,'500 м²','Тихая вилла в оливковой роще, 10 минут до Porto Montenegro.'],
+ ['Сеферин','Бока-Которская',980,'rent',4,260,'900 м²','Вилла с собственным пляжем в заливе Рисан.'],
+ ['Белая скала','Будва',1650000,'sale',6,520,'1 500 м²','Резиденция на скале: 6 спален, спа и вертолётная площадка рядом.']];
+const fmt=n=>n.toLocaleString('ru-RU');
+const price=v=>v[3]==='sale'?'€ '+fmt(v[2]):'€ '+fmt(v[2])+' / ночь';
+$('grid').innerHTML=V.map((v,i)=>`<article class="vl rv" data-i="${i}" data-l="${v[1]}" data-m="${v[3]}"><div class="im">${scene(i,i%2)}<span class="tag">${v[3]==='sale'?'Продажа':'Аренда'}</span></div><div class="ln"><h3>${v[0]}</h3><span class="pr">${price(v)}</span></div><p class="meta">${v[1]} · ${v[4]} спальни · ${v[5]} м²</p></article>`).join('');
+$('fObj').innerHTML+=V.map(v=>`<option>Вилла «${v[0]}», ${v[1]}</option>`).join('');
+let fl={l:'all',m:'all'};
+function filt(){let n=0;document.querySelectorAll('.vl').forEach(el=>{const ok=(fl.l==='all'||el.dataset.l===fl.l)&&(fl.m==='all'||el.dataset.m===fl.m);el.classList.toggle('hide',!ok);if(ok)n++});$('none').style.display=n?'none':'block';
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.l===fl.l))}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;fl.l=b.dataset.l;filt()};
+$('sr').onsubmit=e=>{e.preventDefault();fl.l=$('sLoc').value;fl.m=$('sMode').value;filt();$('coll').scrollIntoView({behavior:'smooth'})};
+/* модалка */
+let cur=0,gi=0,mode='sale';
+function gal(){$('mg').innerHTML=scene(cur,gi)+`<div class="nv">${[0,1,2].map(j=>`<button class="${j===gi?'on':''}" data-g="${j}" aria-label="Фото ${j+1}"></button>`).join('')}</div>`}
+$('mg').onclick=e=>{const b=e.target.closest('[data-g]');if(b){gi=+b.dataset.g;gal()}else{gi=(gi+1)%3;gal()}};
+function info(){const v=V[cur];const sale=v[3]==='sale';
+ $('mi').innerHTML=`<p class="cap">${v[1]} · ${sale?'Продажа':'Аренда'}</p><h2>Вилла «${v[0]}»</h2><p style="color:#4A5558">${v[7]}</p>
+ <div class="spec"><div><span>Спальни</span>${v[4]}</div><div><span>Площадь</span>${v[5]} м²</div><div><span>Участок</span>${v[6]}</div><div><span>До моря</span>${40+cur*35} м</div></div>
+ ${sale?`<div class="calc"><p class="cap">Расходы на покупку</p><div>Налог на передачу (3%) — <b id="c1"></b></div><div>Нотариус и юрист — <b>€ 4 500</b></div><div>Агентская комиссия — <b>включена</b></div><div class="tot"><span>Итого к оплате</span><b id="c2"></b></div></div>`:
+ `<div class="calc"><p class="cap">Расчёт проживания</p><label>Ночей: <b id="nn">7</b><input type="range" min="3" max="30" value="7" id="nr"></label><div>Уборка и бельё — <b>€ 180</b></div><div class="tot"><span>Итого</span><b id="c2"></b></div></div>`}
+ <button class="bigbtn" id="mb">${sale?'Запросить просмотр':'Запросить даты'}</button>`;
+ if(sale){$('c1').textContent='€ '+fmt(v[2]*.03);$('c2').textContent='€ '+fmt(Math.round(v[2]*1.03+4500))}
+ else{const up=()=>{const n=+$('nr').value;$('nn').textContent=n;$('c2').textContent='€ '+fmt(n*v[2]+180)};$('nr').oninput=up;up()}
+ $('mb').onclick=()=>{closeM();$('fObj').selectedIndex=cur+1;$('contact').scrollIntoView({behavior:'smooth'})}}
+function openM(i){cur=i;gi=0;gal();info();$('md').classList.add('op');document.body.style.overflow='hidden'}
+function closeM(){$('md').classList.remove('op');document.body.style.overflow=''}
+$('grid').onclick=e=>{const a=e.target.closest('.vl');if(a)openM(+a.dataset.i)};
+$('mx').onclick=closeM;addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+/* карта */
+const PL=[['Бока-Которская',150,90,'Пераст, Рисан, Доброта','Каменные дома XVIII века, тишина и горы, которые обрываются прямо в залив. Для тех, кто ищет уединение.'],
+ ['Тиват',215,175,'Porto Montenegro, Луштица','Яхтенная марина, аэропорт в 5 минутах, международная школа. Лучший выбор для жизни круглый год.'],
+ ['Будва',380,305,'Бечичи, Пржно, Свети-Стефан','Пляжи, рестораны и ночная жизнь. Высокий спрос на аренду — отличная доходность.']];
+$('pins').innerHTML=PL.map((p,i)=>`<g class="pin${i?'':' on'}" data-i="${i}"><circle class="o" cx="${p[1]}" cy="${p[2]}" r="10" fill="none" stroke="#B08D57"/><circle class="i" cx="${p[1]}" cy="${p[2]}" r="5" fill="#E8E2D8"/><text x="${p[1]+20}" y="${p[2]+5}" fill="#E8E2D8" font-family="Jost" font-size="14" letter-spacing="2">${p[0].toUpperCase()}</text></g>`).join('');
+$('plist').innerHTML=PL.map((p,i)=>`<button class="${i?'':'on'}" data-i="${i}"><small>0${i+1}</small><h3>${p[0]}</h3><small>${V.filter(v=>v[1]===p[0]).length} виллы</small><p>${p[3]}. ${p[4]}</p></button>`).join('');
+function pick(i){document.querySelectorAll('.pin,#plist button').forEach(el=>el.classList.toggle('on',+el.dataset.i===i))}
+$('pins').onclick=e=>{const g=e.target.closest('.pin');if(g)pick(+g.dataset.i)};$('plist').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+$('f').onsubmit=e=>{e.preventDefault();let ok=true;e.target.querySelectorAll('[required]').forEach(i=>{const b=!i.value.trim();i.classList.toggle('err',b);if(b)ok=false});if(ok){e.target.style.display='none';$('ok').style.display='block'}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');t.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n;let s=0;const st=()=>{s+=Math.ceil(n/40);b.textContent=Math.min(s,n);if(s<n)requestAnimationFrame(st)};st()});io.unobserve(t)}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
