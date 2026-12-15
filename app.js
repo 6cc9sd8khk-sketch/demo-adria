@@ -1,3 +1,4 @@
+gsap.globalTimeline.timeScale(1.7); // ADRIA: анимации заметно быстрее
 /* ADRIA Estates — «Горизонт» */
 (()=>{
 const {$,$$,reduce,fine}=Kit;
@@ -107,28 +108,28 @@ gsap.set(['#hd','#hcap','#hhint'],{opacity:0,y:-20});
 gsap.set('#hwin',{yPercent:60});
 Kit.stop();
 gsap.timeline()
- .from('.pl-t',{opacity:0,letterSpacing:'.8em',duration:1,ease:'power3.out'})
- .to('#plh',{scaleX:1,duration:1.2,ease:'expo.inOut'},.15)
- .to('.pl-t',{opacity:0,y:-20,duration:.4},'+=.15')
- .to('#pla',{yPercent:-100,duration:1.1,ease:'expo.inOut'},'<.1')
- .to('#plb',{yPercent:100,duration:1.1,ease:'expo.inOut'},'<')
+ .from('.pl-t',{opacity:0,letterSpacing:'.8em',duration:.6,ease:'power3.out'})
+ .to('#plh',{scaleX:1,duration:.7,ease:'expo.inOut'},.1)
+ .to('.pl-t',{opacity:0,y:-20,duration:.3},'+=.05')
+ .to('#pla',{yPercent:-100,duration:.8,ease:'expo.inOut'},'<.05')
+ .to('#plb',{yPercent:100,duration:.8,ease:'expo.inOut'},'<')
  .to('#plh',{opacity:0,duration:.5},'<.4')
- .add(()=>{Kit.start();Kit.release();intro()},'-=.9')
+ .add(()=>{Kit.start();Kit.release();intro()},'-=.75')
  .add(()=>$('#pl').remove());
 
 function intro(){
   gsap.timeline()
-   .to('#hwin',{yPercent:0,duration:1.6,ease:'expo.out'})
-   .from('#hwin img',{scale:1.5,duration:2,ease:'expo.out'},0)
-   .to(hch,{yPercent:0,opacity:1,duration:1.1,stagger:.018,ease:'expo.out'},.2)
-   .to(['#hd','#hcap','#hhint'],{opacity:1,y:0,duration:1,stagger:.1,ease:'expo.out'},.6);
+   .to('#hwin',{yPercent:0,duration:1.1,ease:'expo.out'})
+   .from('#hwin img',{scale:1.4,duration:1.4,ease:'expo.out'},0)
+   .to(hch,{yPercent:0,opacity:1,duration:.75,stagger:.008,ease:'expo.out'},.12)
+   .to(['#hd','#hcap','#hhint'],{opacity:1,y:0,duration:.7,stagger:.06,ease:'expo.out'},.35);
 }
 
 Kit.ready(()=>{
 /* ---------- герой: окно → горизонт, день → закат ---------- */
 const mob=innerWidth<=1000;
 const startClip=mob?'inset(22% 18% 14% 18% round 40vw 40vw 0vw 0vw)':'inset(20% 36% 10% 36% round 24vw 24vw 0vw 0vw)';
-const htl=gsap.timeline({scrollTrigger:{trigger:'#hpin',start:'top top',end:()=>'+='+innerHeight*1.8,pin:true,scrub:.8,refreshPriority:1,invalidateOnRefresh:true}});
+const htl=gsap.timeline({scrollTrigger:{trigger:'#hpin',start:'top top',end:()=>'+='+innerHeight*1.1,pin:true,scrub:.4,refreshPriority:1,invalidateOnRefresh:true}});
 gsap.set('#hwin img',{filter:'saturate(1) brightness(1)'});
 htl.fromTo('#hwin',{clipPath:startClip},{clipPath:'inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)',duration:.55,ease:'power2.inOut',immediateRender:false},0)
    .fromTo('#hwin img',{scale:1},{scale:1.12,duration:1,ease:'none',immediateRender:false},0)
