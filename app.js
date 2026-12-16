@@ -1,185 +1,113 @@
-gsap.globalTimeline.timeScale(1.7); // ADRIA: анимации заметно быстрее
 /* ADRIA Estates — «Горизонт» */
 (()=>{
-const {$,$$,reduce,fine}=Kit;
-Kit.hold=!reduce;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+gsap.registerPlugin(ScrollTrigger);
 
-/* ---------- данные ---------- */
-const V=[['Ливада','Тиват',1250000,'sale',4,320,'1 200 м²','Вилла на первой линии с причалом и видом на остров Святого Марка.'],
-['Мирамаре','Будва',890000,'sale',3,240,'640 м²','Современная вилла над старым городом, бесконечный бассейн.'],
-['Каменная гавань','Бока-Которская',2100000,'sale',5,410,'2 000 м²','Отреставрированный каменный дом XVIII века в Перасте.'],
-['Олива','Тиват',650,'rent',3,180,'500 м²','Тихая вилла в оливковой роще, 10 минут до Porto Montenegro.'],
-['Сеферин','Бока-Которская',980,'rent',4,260,'900 м²','Вилла с собственным пляжем в заливе Рисан.'],
-['Белая скала','Будва',1650000,'sale',6,520,'1 500 м²','Резиденция на скале: 6 спален, спа и вертолётная площадка рядом.']];
-const IM=['p2','p1','p7','p0','p6','p20'],EX=['p18','p12','p6','p2','p0','p7'];
-const ph=(i,v)=>'img/'+(v===0?IM[i]:v===1?EX[i]:EX[(i+2)%6])+'.webp';
-const price=v=>'€ '+fmt(v[2])+(v[3]==='rent'?' / ночь':'');
-const PL=[['Бока-Которская',150,90,'Пераст, Рисан, Доброта','Каменные дома XVIII века, тишина и горы, которые обрываются прямо в залив. Для тех, кто ищет уединение.'],
-['Тиват',215,175,'Porto Montenegro, Луштица','Яхтенная марина, аэропорт в 5 минутах, международная школа. Лучший выбор для жизни круглый год.'],
-['Будва',380,305,'Бечичи, Пржно, Свети-Стефан','Пляжи, рестораны и ночная жизнь. Высокий спрос на аренду — отличная доходность.']];
-
-/* ---------- шапка ---------- */
-const hd=$('#hd');let y0=0;
-addEventListener('scroll',()=>{const y=scrollY;hd.classList.toggle('off',y>y0&&y>500&&!$('#md:not([hidden])'));y0=y},{passive:true});
-
-/* ---------- коллекция ---------- */
-const grid=$('#grid');
-grid.innerHTML=V.map((v,i)=>`<article class="vl" data-i="${i}" data-l="${v[1]}" data-m="${v[3]}" data-cur="Смотреть" tabindex="0" role="button" aria-label="${v[0]}, ${v[1]}"><div class="im"><img src="${ph(i,0)}" alt="Вилла «${v[0]}»" loading="lazy"><span class="tag">${v[3]==='sale'?'Продажа':'Аренда'}</span></div><div class="ln"><h3>${v[0]}</h3><span class="pr">${price(v)}</span></div><p class="meta">${v[1]} · ${v[4]} спальни · ${v[5]} м²</p></article>`).join('');
-$('#fObj').innerHTML+=V.map(v=>`<option>${v[0]} — ${v[1]}</option>`).join('');
-const cards=$$('.vl',grid);
-let fl={l:'all',m:'all'};
-function filter(anim){
-  const show=cards.filter(c=>(fl.l==='all'||c.dataset.l===fl.l)&&(fl.m==='all'||c.dataset.m===fl.m));
-  const apply=()=>{cards.forEach(c=>c.classList.toggle('hide',!show.includes(c)));$('#none').hidden=!!show.length;
-    $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.l===fl.l));
-    if(anim&&!reduce)gsap.fromTo(show,{y:60,opacity:0},{y:0,opacity:1,duration:.9,stagger:.07,ease:'expo.out'});
-    ScrollTrigger.refresh()};
-  if(anim&&!reduce)gsap.to(cards.filter(c=>!c.classList.contains('hide')),{opacity:0,y:-20,duration:.25,stagger:.03,onComplete:apply});else apply()}
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fl.l=b.dataset.l;$('#sLoc').value=fl.l==='all'?'all':fl.l;filter(true)});
-$('#sr').addEventListener('submit',e=>{e.preventDefault();fl={l:$('#sLoc').value,m:$('#sMode').value};Kit.scrollTo('#coll',{offset:-40});setTimeout(()=>filter(true),500)});
-
-/* ---------- модалка виллы ---------- */
-const md=$('#md'),mg=$('#mg'),mi=$('#mi');let cur=0,gi=0,gt,lastFocus;
-function gal(i){gi=i;const imgs=$$('img',mg);
-  imgs.forEach((im,k)=>{if(k===i){gsap.set(im,{zIndex:2});if(!reduce)gsap.fromTo(im,{clipPath:'inset(0 0 0 100%)',scale:1.15},{clipPath:'inset(0 0 0 0%)',scale:1,duration:1.1,ease:'expo.inOut'});else im.style.clipPath='none'}else gsap.set(im,{zIndex:k===gi-1||(gi===0&&k===2)?1:0})});
-  $$('.nv button',mg).forEach((b,k)=>b.classList.toggle('on',k===i));
-  clearTimeout(gt);gt=setTimeout(()=>gal((gi+1)%3),4500)}
-function calc(){const v=V[cur];const c=$('#cc');
-  if(v[3]==='sale'){const t=v[2]*1.03+4500;
-    c.innerHTML=`<p class="cap">Стоимость покупки</p><div style="display:flex;justify-content:space-between"><span>Цена</span><span>€ ${fmt(v[2])}</span></div><div style="display:flex;justify-content:space-between"><span>Налог на перевод права 3%</span><span>€ ${fmt(v[2]*.03)}</span></div><div style="display:flex;justify-content:space-between"><span>Нотариус и переводчик</span><span>€ 4 500</span></div><div style="display:flex;justify-content:space-between"><span>Наша комиссия</span><span>включена</span></div><div class="tot"><span>Итого</span><span id="ct">€ ${fmt(t)}</span></div>`}
-  else{c.innerHTML=`<p class="cap">Расчёт аренды</p><label><span id="nn">7 ночей</span><input type="range" id="nr" min="3" max="30" value="7" aria-label="Количество ночей"></label><div style="display:flex;justify-content:space-between"><span>Финальная уборка</span><span>€ 180</span></div><div class="tot"><span>Итого</span><span id="ct">€ ${fmt(7*v[2]+180)}</span></div>`;
-    const o={v:7*v[2]+180};
-    $('#nr').addEventListener('input',e=>{const n=+e.target.value;$('#nn').textContent=n+' '+(n%10===1&&n!==11?'ночь':n%10>=2&&n%10<=4&&(n<12||n>14)?'ночи':'ночей');
-      gsap.to(o,{v:n*v[2]+180,duration:.4,ease:'power2.out',overwrite:true,onUpdate:()=>$('#ct').textContent='€ '+fmt(o.v)})})}}
-function open(i){cur=i;const v=V[i];lastFocus=document.activeElement;
-  mg.innerHTML=[0,1,2].map(k=>`<img src="${ph(i,k)}" alt="Вилла «${v[0]}», фото ${k+1}">`).join('')+`<div class="nv">${[0,1,2].map(k=>`<button aria-label="Фото ${k+1}"></button>`).join('')}</div>`;
-  mi.innerHTML=`<p class="cap">${v[1]} · ${v[3]==='sale'?'Продажа':'Аренда'}</p><h2 id="mt">${v[0]}</h2><p>${v[7]}</p><div class="spec"><div><span>Спальни</span>${v[4]}</div><div><span>Площадь</span>${v[5]} м²</div><div><span>Участок</span>${v[6]}</div><div><span>До моря</span>${40+i*35} м</div></div><div class="calc" id="cc"></div><button class="bigbtn" id="mreq" type="button">${v[3]==='sale'?'Запросить просмотр':'Запросить даты'} <i>→</i></button>`;
-  calc();
-  md.hidden=false;Kit.stop();document.body.style.overflow='hidden';
-  $$('img',mg).forEach((im,k)=>gsap.set(im,{zIndex:k?0:1,clipPath:'inset(0 0 0 0%)'}));
-  $$('.nv button',mg).forEach((b,k)=>b.addEventListener('click',e=>{e.stopPropagation();gal(k)}));
-  if(!reduce){gsap.fromTo(md,{opacity:0},{opacity:1,duration:.4});
-    gsap.fromTo('.md-in',{y:80,clipPath:'inset(100% 0 0 0)'},{y:0,clipPath:'inset(0% 0 0 0)',duration:1,ease:'expo.out'});
-    gsap.from(mi.children,{y:30,opacity:0,duration:.8,stagger:.05,ease:'expo.out',delay:.25})}
-  gal(0);$('#mx').focus({preventScroll:true})}
-function close(){if(md.hidden)return;clearTimeout(gt);
-  const done=()=>{md.hidden=true;Kit.start();document.body.style.overflow='';lastFocus&&lastFocus.focus({preventScroll:true})};
-  if(reduce)return done();
-  gsap.to('.md-in',{y:60,opacity:0,duration:.4,ease:'power2.in',onComplete:()=>{gsap.set('.md-in',{opacity:1});done()}});gsap.to(md,{opacity:0,duration:.45})}
-grid.addEventListener('click',e=>{const c=e.target.closest('.vl');if(c)open(+c.dataset.i)});
-grid.addEventListener('keydown',e=>{const c=e.target.closest('.vl');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+c.dataset.i)}});
-$('#mx').addEventListener('click',close);
-md.addEventListener('click',e=>{if(e.target===md)close()});
-mg.addEventListener('click',()=>gal((gi+1)%3));
-addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-mi.addEventListener('click',e=>{if(!e.target.closest('#mreq'))return;$('#fObj').selectedIndex=cur+1;close();setTimeout(()=>Kit.scrollTo('#contact'),450)});
-
-/* ---------- карта ---------- */
-const NS='http://www.w3.org/2000/svg',pins=$('#pins'),plist=$('#plist');
-pins.innerHTML=PL.map(([n,x,y],i)=>`<g class="pin" data-i="${i}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${n}"><circle class="r" r="10" fill="none" stroke="#B08D57" stroke-width="1"/><circle class="o" r="10" fill="none" stroke="#B08D57" stroke-width="1.5"/><circle class="i" r="5" fill="#E8E2D8"/><text x="${i===2?-18:18}" y="5" text-anchor="${i===2?'end':'start'}">${n.toUpperCase()}</text></g>`).join('');
-plist.innerHTML=PL.map(([n,,,pl,t],i)=>{const k=V.filter(v=>v[1]===n).length;return `<button type="button" data-i="${i}"><small>0${i+1} · ${k} ${k===1?'вилла':'виллы'} в коллекции</small><h3>${n}</h3><p>${pl}. ${t}</p></button>`}).join('');
-plist.insertAdjacentHTML('afterend','<a class="lnk" id="plgo" href="#coll" style="display:inline-block;margin-top:34px">Смотреть виллы →</a>');
-let place=-1;
-function sel(i){if(i===place)return;place=i;
-  $$('.pin',pins).forEach(p=>p.classList.toggle('on',+p.dataset.i===i));
-  $$('button',plist).forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
-  $('#plgo').textContent='Смотреть виллы: '+PL[i][0]+' →'}
-sel(1);
-pins.addEventListener('click',e=>{const p=e.target.closest('.pin');if(p)sel(+p.dataset.i)});
-pins.addEventListener('keydown',e=>{const p=e.target.closest('.pin');if(p&&e.key==='Enter')sel(+p.dataset.i)});
-plist.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(+b.dataset.i)});
-$('#plgo').addEventListener('click',()=>{fl={l:PL[place][0],m:'all'};$('#sLoc').value=fl.l;$('#sMode').value='all';setTimeout(()=>filter(true),600)});
-
-/* ---------- форма ---------- */
-$('#f').addEventListener('submit',e=>{e.preventDefault();let ok=true;
-  e.target.querySelectorAll('[required]').forEach(i=>{const b=!i.value.trim();i.classList.toggle('err',b);if(b)ok=false});
-  if(!ok){if(!reduce)gsap.fromTo('#f .err',{x:-8},{x:0,duration:.5,ease:'elastic.out(1,.3)'});return}
-  e.target.hidden=true;const o=$('#ok');o.hidden=false;ScrollTrigger.refresh();
-  if(!reduce)gsap.from(o.children,{y:40,opacity:0,duration:1,stagger:.1,ease:'expo.out'})});
-
-if(reduce){$('#pl').remove();$('#hwin').style.clipPath='none';return}
-
-/* ---------- прелоадер: линия горизонта ---------- */
-const hs=$$('#ht span').map(s=>new SplitText(s,{type:'chars'}));
-const hch=hs.flatMap(s=>s.chars);
-gsap.set(hch,{yPercent:110,opacity:0});
-gsap.set(['#hd','#hcap','#hhint'],{opacity:0,y:-20});
-gsap.set('#hwin',{yPercent:60});
-Kit.stop();
-gsap.timeline()
- .from('.pl-t',{opacity:0,letterSpacing:'.8em',duration:.6,ease:'power3.out'})
- .to('#plh',{scaleX:1,duration:.7,ease:'expo.inOut'},.1)
- .to('.pl-t',{opacity:0,y:-20,duration:.3},'+=.05')
- .to('#pla',{yPercent:-100,duration:.8,ease:'expo.inOut'},'<.05')
- .to('#plb',{yPercent:100,duration:.8,ease:'expo.inOut'},'<')
- .to('#plh',{opacity:0,duration:.5},'<.4')
- .add(()=>{Kit.start();Kit.release();intro()},'-=.75')
- .add(()=>$('#pl').remove());
-
-function intro(){
-  gsap.timeline()
-   .to('#hwin',{yPercent:0,duration:1.1,ease:'expo.out'})
-   .from('#hwin img',{scale:1.4,duration:1.4,ease:'expo.out'},0)
-   .to(hch,{yPercent:0,opacity:1,duration:.75,stagger:.008,ease:'expo.out'},.12)
-   .to(['#hd','#hcap','#hhint'],{opacity:1,y:0,duration:.7,stagger:.06,ease:'expo.out'},.35);
+/* плавный скролл */
+let lenis=null;
+if(!reduce){
+  lenis=new Lenis({lerp:.11});
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
 }
+const go=(t)=>{const el=typeof t==='string'?$(t):t;if(!el)return;lenis?lenis.scrollTo(el,{offset:-60,duration:1.4}):el.scrollIntoView({behavior:reduce?'auto':'smooth'})};
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length<2)return;e.preventDefault();h==='#top'?(lenis?lenis.scrollTo(0,{duration:1.4}):scrollTo(0,0)):go(h)}));
 
-Kit.ready(()=>{
-/* ---------- герой: окно → горизонт, день → закат ---------- */
-const mob=innerWidth<=1000;
-const startClip=mob?'inset(22% 18% 14% 18% round 40vw 40vw 0vw 0vw)':'inset(20% 36% 10% 36% round 24vw 24vw 0vw 0vw)';
-const htl=gsap.timeline({scrollTrigger:{trigger:'#hpin',start:'top top',end:()=>'+='+innerHeight*1.1,pin:true,scrub:.4,refreshPriority:1,invalidateOnRefresh:true}});
-gsap.set('#hwin img',{filter:'saturate(1) brightness(1)'});
-htl.fromTo('#hwin',{clipPath:startClip},{clipPath:'inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)',duration:.55,ease:'power2.inOut',immediateRender:false},0)
-   .fromTo('#hwin img',{scale:1},{scale:1.12,duration:1,ease:'none',immediateRender:false},0)
-   .to('#ht .w1',{xPercent:-35,yPercent:-120,duration:.6,ease:'power1.in'},0)
-   .to('#ht .w3',{xPercent:35,yPercent:120,duration:.6,ease:'power1.in'},0)
-   .to('#ht .w2',{scale:1.25,duration:.6,ease:'power1.in'},0)
-   .to('#ht',{opacity:0,duration:.2},.42)
-   .to(['#hcap','#hhint'],{opacity:0,duration:.15},0)
-   .to('#hwin',{'--dusk':.95,'--shade':1,duration:.6,ease:'none'},.35)
-   .to('#hwin img',{filter:'saturate(1.25) brightness(.85)',duration:.6,ease:'none'},.35)
-   .fromTo('#hsun',{opacity:0,y:0},{opacity:1,y:()=>innerHeight*.36,duration:.62,ease:'none',immediateRender:false},.38);
+/* шапка */
+const nav=$('#nav'),hero=$('#hero');
+const navState=()=>nav.classList.toggle('sc',scrollY>hero.offsetHeight-innerHeight*.9);
+addEventListener('scroll',navState,{passive:true});navState();
 
-/* ---------- коллекция: карточки раскрываются ---------- */
-ScrollTrigger.batch('.vl',{start:'top 88%',once:true,onEnter:b=>{
-  gsap.fromTo(b.map(c=>c.querySelector('.im')),{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:1.3,stagger:.12,ease:'expo.inOut'});
-  gsap.fromTo(b.map(c=>c.querySelector('img')),{scale:1.4},{scale:1,duration:1.8,stagger:.12,ease:'expo.out'});
-  gsap.from(b.flatMap(c=>[c.querySelector('.ln'),c.querySelector('.meta')]),{y:24,opacity:0,duration:1,stagger:.05,delay:.4,ease:'expo.out'})}});
-gsap.from('#tabs button',{y:20,opacity:0,duration:.8,stagger:.06,ease:'expo.out',scrollTrigger:{trigger:'#tabs',start:'top 90%'}});
-gsap.from('#sr',{y:60,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'#sr',start:'top 98%'}});
+/* данные */
+const V=[
+ {n:'Ливада',w:'Тиват, Порто-Монтенегро',m:'sale',p:1250000,b:4,s:320,lot:'1 200 м²',sea:'40 м',img:'residence',
+  d:'Резиденция у марины: светлый камень, сад с кипарисами, причал в трёх минутах пешком. Продаётся с мебелью и местом для яхты до 15 метров.'},
+ {n:'Мирамаре',w:'Будва, Пржно',m:'sale',p:890000,b:3,s:240,lot:'640 м²',sea:'120 м',img:'przno',
+  d:'Дом над бухтой Пржно, где рыбацкая деревня осталась почти нетронутой. Терраса на крыше смотрит прямо на лодки.'},
+ {n:'Каменная гавань',w:'Луштица, Розе',m:'sale',p:2100000,b:5,s:410,lot:'2 000 м²',sea:'15 м',img:'villa',
+  d:'Капитанский дом XVIII века на набережной Розе. Отреставрирован в 2022 году: зелёные ставни, бугенвиллея и собственный понтон.'},
+ {n:'Сеферин',w:'Свети-Стефан, Милочер',m:'rent',p:980,b:4,s:260,lot:'900 м²',sea:'30 м',img:'cove',
+  d:'Вилла в сосновом лесу над бухтой Милочер. К воде ведёт своя тропа, утром на пляже никого, кроме вас.'}
+];
+const price=v=>'€ '+fmt(v.p)+(v.m==='rent'?' за ночь':'');
+const bed=n=>n+' '+(n===1?'спальня':n<5?'спальни':'спален');
+const grid=$('#grid');
+grid.innerHTML=V.map((v,i)=>`<button class="vl" type="button" data-i="${i}" data-m="${v.m}" aria-haspopup="dialog">
+  <figure><img src="img/${v.img}.webp" alt="Вилла «${v.n}», ${v.w}" loading="lazy"></figure>
+  <span class="vl-l"><span class="t">${v.n}</span><span class="pr">${price(v)}</span></span>
+  <span class="mt"><b>${v.m==='sale'?'Продажа':'Аренда'}</b>, ${v.w}. ${bed(v.b)}, ${v.s} м²</span></button>`).join('');
+$('#fv').innerHTML+=V.map((v,i)=>`<option value="${i}">${v.n}, ${v.w}</option>`).join('');
 
-/* ---------- карта: берег прорисовывается ---------- */
-const cs=$('#coast'),CL=cs.getTotalLength();gsap.set(cs,{strokeDasharray:CL,strokeDashoffset:CL});
-gsap.to(cs,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#places',start:'top 80%',end:'center 50%',scrub:true}});
-/* пунктирный маршрут рисуется через маску */
-const rt=$('#route'),RL=rt.getTotalLength(),svg=rt.ownerSVGElement;
-svg.insertAdjacentHTML('afterbegin',`<defs><mask id="rm" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="420"><path id="rmp" d="${rt.getAttribute('d')}" fill="none" stroke="#fff" stroke-width="8"/></mask></defs>`);
-rt.setAttribute('mask','url(#rm)');const rm=$('#rmp');
-gsap.set(rm,{strokeDasharray:RL,strokeDashoffset:RL});
-gsap.to(rm,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#places',start:'top 60%',end:'center 40%',scrub:true}});
-gsap.from('.pin',{scale:0,transformOrigin:'center',duration:1,stagger:.2,ease:'back.out(3)',scrollTrigger:{trigger:'#places',start:'top 50%'}});
-gsap.to('.pin .r',{attr:{r:28},opacity:0,duration:2.2,repeat:-1,ease:'power2.out',stagger:.7});
-gsap.to('.waves path',{x:-40,duration:5,repeat:-1,yoyo:true,ease:'sine.inOut',stagger:.6});
-gsap.from('#plist button>*',{x:60,opacity:0,duration:1.1,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:'#plist',start:'top 85%'}});
-/* на мобильном и при прокрутке — локация выбирается по ходу чтения */
-ScrollTrigger.create({trigger:'#places',start:'top 40%',end:'bottom 60%',onUpdate:s=>{if(!fine)sel(Math.min(2,Math.floor(s.progress*3)))}});
+/* фильтр */
+const cards=$$('.vl',grid);
+$$('.flt button').forEach(b=>b.addEventListener('click',()=>{
+  const m=b.dataset.m;
+  $$('.flt button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+  const apply=()=>{cards.forEach(c=>c.classList.toggle('hide',m!=='all'&&c.dataset.m!==m));grid.classList.toggle('solo',m!=='all');ScrollTrigger.refresh();
+    if(!reduce)gsap.fromTo(cards.filter(c=>!c.classList.contains('hide')),{opacity:0},{opacity:1,duration:.6,stagger:.06,ease:'power2.out'})};
+  reduce?apply():gsap.to(grid,{opacity:0,duration:.2,onComplete:()=>{gsap.set(grid,{opacity:1});apply()}});
+}));
 
-/* ---------- сервис ---------- */
-gsap.from('.sv-g article',{y:80,opacity:0,duration:1.2,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'.sv-g',start:'top 85%'}});
-gsap.from('.sv-g b',{yPercent:60,opacity:0,rotateX:-90,duration:1.3,stagger:.12,ease:'expo.out',delay:.15,scrollTrigger:{trigger:'.sv-g',start:'top 85%'}});
-if(fine)$$('.sv-g article').forEach(a=>{a.addEventListener('mouseenter',()=>gsap.to(a,{y:-10,duration:.5,ease:'expo.out'}));a.addEventListener('mouseleave',()=>gsap.to(a,{y:0,duration:.6,ease:'expo.out'}))});
-
-/* ---------- контакт ---------- */
-gsap.fromTo('.ct-l img',{scale:1.3},{scale:1,ease:'none',scrollTrigger:{trigger:'.contact',start:'top bottom',end:'bottom top',scrub:true}});
-gsap.from('#f .fl, #f .bigbtn',{y:40,opacity:0,duration:1,stagger:.07,ease:'expo.out',scrollTrigger:{trigger:'#f',start:'top 85%'}});
-
-/* ---------- подвал: горизонт под названием ---------- */
-const fs=new SplitText('.ft-big span',{type:'chars'});
-gsap.from(fs.chars,{yPercent:100,opacity:0,duration:1.4,stagger:.07,ease:'expo.out',scrollTrigger:{trigger:'.ft',start:'top 88%'}});
-gsap.fromTo('.ft-line',{scaleX:0},{scaleX:1,duration:1.8,ease:'expo.inOut',scrollTrigger:{trigger:'.ft',start:'top 88%'}});
-
-ScrollTrigger.sort();ScrollTrigger.refresh();
+/* карточка виллы */
+const dr=$('#dr'),drp=$('#drp'),drc=$('#drc');let cur=0,last=null;
+function calc(){const v=V[cur],c=$('#calc');
+  if(v.m==='sale'){
+    const tax=v.p*.03,tot=v.p+tax+4500;
+    c.innerHTML=`<div class="r"><span>Цена</span><span>€ ${fmt(v.p)}</span></div><div class="r"><span>Налог на перевод права, 3%</span><span>€ ${fmt(tax)}</span></div><div class="r"><span>Нотариус и переводчик</span><span>€ 4 500</span></div><div class="r"><span>Наша комиссия</span><span>оплачивает продавец</span></div><div class="r tot"><span>Итого</span><span>€ ${fmt(tot)}</span></div>`;
+  }else{
+    const nn=n=>n+' '+(n%10===1&&n%100!==11?'ночь':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'ночи':'ночей');
+    c.innerHTML=`<label><span class="r"><span>Срок</span><span id="nn">7 ночей</span></span><input type="range" id="nr" min="3" max="30" value="7" aria-label="Количество ночей"></label><div class="r"><span>Финальная уборка</span><span>€ 180</span></div><div class="r tot"><span>Итого</span><span id="ct">€ ${fmt(7*v.p+180)}</span></div>`;
+    $('#nr').addEventListener('input',e=>{const n=+e.target.value;$('#nn').textContent=nn(n);$('#ct').textContent='€ '+fmt(n*v.p+180)});
+  }}
+function open(i){cur=i;const v=V[i];last=document.activeElement;
+  drc.innerHTML=`<div class="dr-im"><img src="img/${v.img}.webp" alt="Вилла «${v.n}»"></div>
+  <div class="dr-b"><p class="dr-k">${v.m==='sale'?'Продажа':'Аренда'}, ${v.w}</p><h2 id="drt">${v.n}</h2><p>${v.d}</p>
+  <dl class="dr-s"><div><dt>Спальни</dt><dd>${v.b}</dd></div><div><dt>Дом</dt><dd>${v.s} м²</dd></div><div><dt>Участок</dt><dd>${v.lot}</dd></div><div><dt>До моря</dt><dd>${v.sea}</dd></div></dl>
+  <div class="calc" id="calc"></div>
+  <button class="btn" type="button" id="req">${v.m==='sale'?'Запросить просмотр':'Запросить даты'}</button></div>`;
+  calc();dr.hidden=false;lenis&&lenis.stop();document.documentElement.style.overflow='hidden';
+  if(!reduce){gsap.fromTo('#drbg',{opacity:0},{opacity:1,duration:.5});gsap.fromTo(drp,{xPercent:100},{xPercent:0,duration:.8,ease:'expo.out'})}
+  drp.scrollTop=0;$('#drx').focus({preventScroll:true});
+  $('#req').addEventListener('click',()=>{$('#fv').value=String(cur);close();setTimeout(()=>{go('#contact');setTimeout(()=>$('#form input').focus({preventScroll:true}),1300)},reduce?0:450)});
+}
+function close(){if(dr.hidden)return;
+  const done=()=>{dr.hidden=true;lenis&&lenis.start();document.documentElement.style.overflow='';last&&last.focus({preventScroll:true})};
+  if(reduce)return done();
+  gsap.to('#drbg',{opacity:0,duration:.4});gsap.to(drp,{xPercent:100,duration:.45,ease:'power2.in',onComplete:done});
+}
+grid.addEventListener('click',e=>{const c=e.target.closest('.vl');if(c)open(+c.dataset.i)});
+$('#drx').addEventListener('click',close);$('#drbg').addEventListener('click',close);
+addEventListener('keydown',e=>{
+  if(dr.hidden)return;
+  if(e.key==='Escape')close();
+  if(e.key==='Tab'){const f=$$('button,input,a[href]',drp);const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
 });
+
+/* форма */
+$('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=$('#fm');
+  const bad=[...f.querySelectorAll('[required]')].filter(x=>!x.value.trim());
+  $$('.fl',f).forEach(l=>l.classList.remove('err'));bad.forEach(x=>x.closest('.fl').classList.add('err'));
+  if(bad.length){m.className='fm err';m.textContent=bad.length>1?'Укажите имя и телефон — без них мы не сможем ответить.':(bad[0].name==='n'?'Укажите, как к вам обращаться.':'Укажите телефон или WhatsApp для ответа.');bad[0].focus();return}
+  m.className='fm';const v=f.v.value;m.textContent='Запрос отправлен. Менеджер ответит в течение рабочего дня'+(v?` и пришлёт материалы по вилле «${V[v].n}».`:'.');f.reset();
+});
+
+if(reduce)return;
+
+/* герой: вход + горизонт расходится */
+const intro=gsap.timeline({defaults:{ease:'expo.out'}});
+intro.fromTo('#hline',{scaleX:0},{scaleX:1,duration:1.6,ease:'power3.inOut'})
+     .from('#hin>*',{y:40,opacity:0,duration:1.4,stagger:.12},'-=.7')
+     .from('#nav',{opacity:0,duration:1},'<');
+const st=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'bottom bottom',scrub:.6}});
+st.to('#hzt',{yPercent:-58,ease:'power2.in',duration:1},0)
+  .to('#hzb',{yPercent:46,ease:'power2.in',duration:1},0)
+  .to('#hin',{opacity:0,duration:.35},.1)
+  .to('.gap-t',{opacity:1,duration:.3},.45)
+  .to({},{duration:.35});
+
+/* отзыв: лёгкий параллакс */
+gsap.fromTo('#qimg',{yPercent:-8},{yPercent:-16,ease:'none',scrollTrigger:{trigger:'.quote',start:'top bottom',end:'bottom top',scrub:true}});
 })();

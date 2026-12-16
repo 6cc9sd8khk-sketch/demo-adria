@@ -4,124 +4,159 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADRIA Estates — виллы на побережье Черногории</title>
-<meta name="description" content="Частная коллекция из 24 вилл на Адриатике: Бока-Которская, Тиват, Будва. Продажа и аренда с юридическим сопровождением и управлением.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%231F2A2E%22/%3E%3Cpath d=%22M4 18h24%22 stroke=%22%23B08D57%22 stroke-width=%222%22/%3E%3Ccircle cx=%2216%22 cy=%2218%22 r=%225%22 fill=%22none%22 stroke=%22%23B08D57%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<meta name="description" content="Частная коллекция вилл на Адриатике: Бока-Которская, Тиват и Луштица, Будва. Продажа и аренда с юридической проверкой и управлением.">
+<meta name="theme-color" content="#0F3D46">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230F3D46%22/%3E%3Cpath d=%22M6 17h20%22 stroke=%22%23A8CFC8%22 stroke-width=%221.6%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prata&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="js/kit.css?v=3">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/edge.webp">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
-<div class="pl" id="pl" aria-hidden="true"><div class="pl-a" id="pla"></div><div class="pl-b" id="plb"></div><i class="pl-h" id="plh"></i><p class="pl-t">ADRIA <span>ESTATES</span></p></div>
-<div class="k-bar"></div><div class="k-grain"></div>
-
-<header class="hd" id="hd">
-  <nav><a href="#coll">Коллекция</a><a href="#places">Локации</a><a href="#serv">Сервис</a></nav>
-  <a class="logo" href="#top">ADRIA<small>ESTATES</small></a>
-  <div class="hd-r"><span>+382 00 000 000</span><a class="lnk" href="#contact">Консультация</a></div>
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="ADRIA Estates, наверх">ADRIA<span>Estates</span></a>
+  <nav class="nav-l" aria-label="Разделы">
+    <a href="#villas">Виллы</a><a href="#coast">Побережье</a><a href="#how">Как мы работаем</a>
+  </nav>
+  <a class="nav-cta" href="#contact">Консультация</a>
 </header>
 
 <main id="top">
-<!-- ГЕРОЙ: окно раскрывается в горизонт -->
-<section class="hero" id="hero">
-  <div class="h-pin" id="hpin">
-    <p class="h-cap" id="hcap">Бока-Которская · Тиват · Будва</p>
-    <div class="h-win" id="hwin">
-      <img src="img/p12.webp" alt="Остров-городок на побережье Будвы">
-      <i class="h-sun" id="hsun"></i>
+<!-- Герой: горизонт расходится, открывая море -->
+<section class="hero" id="hero" aria-label="ADRIA Estates">
+  <div class="hero-pin">
+    <div class="hz hz-t" id="hzt" style="background-image:url(img/edge.webp)">
+      <div class="hero-in" id="hin">
+        <p class="hero-k">Виллы на побережье Черногории</p>
+        <h1 class="hero-t">Дом у моря, который хочется передать детям</h1>
+      </div>
     </div>
-    <h1 class="h-t" id="ht"><span class="w1">Дом у&nbsp;моря,</span><span class="w2">который хочется</span><span class="w3">передать детям</span></h1>
-    <p class="h-hint" id="hhint">Листайте — день сменится закатом</p>
+    <div class="hz hz-b" id="hzb" style="background-image:url(img/edge.webp)"></div>
+    <div class="gap" id="gap">
+      <p class="gap-t">Двадцать четыре виллы на Адриатике, которые мы проверили сами — от права на землю до напора воды в душе.</p>
+    </div>
+    <i class="hline" id="hline" aria-hidden="true"></i>
   </div>
 </section>
 
-<!-- ПОИСК + О НАС -->
-<section class="intro" id="intro">
-  <form class="search" id="sr">
-    <label><span>Локация</span><select id="sLoc"><option value="all">Все</option><option>Бока-Которская</option><option>Тиват</option><option>Будва</option></select></label>
-    <label><span>Формат</span><select id="sMode"><option value="all">Покупка и аренда</option><option value="sale">Покупка</option><option value="rent">Аренда</option></select></label>
-    <button class="go" type="submit" data-mag>Найти виллу <i>→</i></button>
-  </form>
-  <div class="in-g">
-    <p class="cap">О нас</p>
-    <h2 class="in-h" data-scrub-words>Мы не продаём квадратные метры. Мы подбираем место, где вы будете счастливы — и проверяем его так, будто будем жить там сами.</h2>
-    <div class="in-t">
-      <p data-up>ADRIA Estates работает с 2014 года и представляет виллы, которые мы лично проверили: от документов на землю до напора воды в душе.</p>
-      <p data-up>Показываем дома по видео или лично, сопровождаем сделку у нотариуса, помогаем с ВНЖ на основании недвижимости и берём виллу в управление.</p>
-      <div class="nums" data-stagger><div><b data-count="24">24</b><span>виллы в коллекции</span></div><div><b data-count="12">12</b><span>лет на рынке</span></div><div><b data-count="190">190</b><span>закрытых сделок</span></div></div>
+<!-- Коротко о компании -->
+<section class="about wrap">
+  <p class="about-l">ADRIA Estates с 2014 года. Тиват, Черногория.</p>
+  <div class="about-r">
+    <p>Показываем дома лично или по видео, сопровождаем сделку у нотариуса, помогаем с ВНЖ на основании недвижимости и берём виллу в управление, когда вы уезжаете.</p>
+    <dl class="facts">
+      <div><dt>190</dt><dd>закрытых сделок</dd></div>
+      <div><dt>12 лет</dt><dd>на побережье</dd></div>
+      <div><dt>0 €</dt><dd>комиссии для покупателя</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Коллекция -->
+<section class="villas wrap" id="villas">
+  <div class="v-head">
+    <h2 class="h2">Виллы</h2>
+    <div class="flt" role="group" aria-label="Фильтр по формату">
+      <button class="on" data-m="all" aria-pressed="true">Все</button>
+      <button data-m="sale" aria-pressed="false">Покупка</button>
+      <button data-m="rent" aria-pressed="false">Аренда</button>
     </div>
   </div>
+  <div class="v-grid" id="grid"></div>
+  <p class="v-note">На сайте — часть коллекции. Остальные дома показываем по запросу: владельцы не хотят публичности.</p>
 </section>
 
-<!-- КОЛЛЕКЦИЯ -->
-<section class="coll" id="coll">
-  <div class="coll-h"><h2 class="h2" data-split>Коллекция</h2><div class="tabs" id="tabs"><button class="on" data-l="all">Все</button><button data-l="Бока-Которская">Бока</button><button data-l="Тиват">Тиват</button><button data-l="Будва">Будва</button></div></div>
-  <div class="grid" id="grid"></div>
-  <p class="none" id="none" hidden>По этому запросу в коллекции пока ничего нет — оставьте заявку, и мы покажем закрытые предложения.</p>
-</section>
-
-<!-- ЛОКАЦИИ -->
-<section class="places" id="places">
-  <div class="map">
-    <svg viewBox="0 0 500 420" aria-label="Карта побережья">
-      <rect width="500" height="420" fill="#1A2427"/>
-      <g class="waves" opacity=".25"><path d="M0 300 Q60 290 120 300 T240 300 T360 300 T480 300"/><path d="M0 340 Q60 330 120 340 T240 340 T360 340 T480 340"/><path d="M0 380 Q60 370 120 380 T240 380 T360 380 T480 380"/></g>
-      <path class="land" d="M40 0 C60 60 30 120 80 150 C120 175 140 140 170 160 C200 180 160 220 200 240 C240 260 260 210 300 230 C340 250 320 300 370 320 C420 340 440 300 500 330 V0Z"/>
-      <path class="coast" id="coast" d="M40 0 C60 60 30 120 80 150 C120 175 140 140 170 160 C200 180 160 220 200 240 C240 260 260 210 300 230 C340 250 320 300 370 320 C420 340 440 300 500 330"/>
-      <path d="M170 160 C190 120 230 110 250 140 C265 165 230 175 220 195 C210 210 190 200 170 160Z" fill="#1A2427"/>
-      <path class="route" id="route" d="M150 90 C180 130 200 150 215 175 C260 230 320 270 380 305"/>
-      <g id="pins"></g>
-    </svg>
+<!-- Три берега -->
+<section class="coast" id="coast">
+  <div class="wrap">
+    <h2 class="h2">Три берега</h2>
+    <p class="lead">Побережье Черногории — всего сто километров, но жизнь в Перасте, Тивате и Будве не похожа друг на друга.</p>
   </div>
-  <div class="pl-r"><p class="cap">Локации</p><h2 class="h2" data-split>Три берега — три характера</h2><div class="plist" id="plist"></div></div>
-</section>
-
-<!-- СЕРВИС -->
-<section class="serv" id="serv">
-  <p class="cap">Сервис под ключ</p>
-  <div class="sv-g">
-    <article><b>I</b><h3>Подбор</h3><p>Короткий бриф, видео-просмотры и поездка на 2–3 дня с трансфером.</p></article>
-    <article><b>II</b><h3>Проверка</h3><p>Юрист проверяет землю, разрешения и обременения до задатка.</p></article>
-    <article><b>III</b><h3>Сделка</h3><p>Нотариус, переводчик, открытие счёта, регистрация права.</p></article>
-    <article><b>IV</b><h3>Управление</h3><p>Сдаём виллу в сезон, следим за домом, присылаем отчёты.</p></article>
+  <div class="c-row wrap">
+    <article class="c">
+      <figure><img src="img/haze.webp" alt="Луштица и Бока-Которская в облаках, вид с горной тропы" loading="lazy"></figure>
+      <h3>Бока-Которская</h3>
+      <p class="c-w">Пераст, Рисан, Доброта</p>
+      <p>Каменные дома XVIII века и горы, которые уходят прямо в залив. Для тех, кто ищет тишину.</p>
+    </article>
+    <article class="c">
+      <figure><img src="img/tivat.webp" alt="Закат над мариной Порто-Монтенегро в Тивате" loading="lazy"></figure>
+      <h3>Тиват и Луштица</h3>
+      <p class="c-w">Порто-Монтенегро, Луштица Бэй</p>
+      <p>Яхтенная марина, аэропорт в пяти минутах, международная школа. Лучший выбор для жизни круглый год.</p>
+    </article>
+    <article class="c">
+      <figure><img src="img/stefan.webp" alt="Остров Свети-Стефан у побережья Будвы" loading="lazy"></figure>
+      <h3>Будва</h3>
+      <p class="c-w">Пржно, Свети-Стефан, Бечичи</p>
+      <p>Пляжи и рестораны. Самый высокий спрос на аренду летом — и самая понятная доходность.</p>
+    </article>
   </div>
 </section>
 
-<!-- ОТЗЫВ -->
-<section class="qw">
-  <figure class="f1"><img src="img/p18.webp" alt="Терраса у моря" loading="lazy" data-parallax=".12"></figure>
-  <blockquote class="quote"><p data-scrub-words>«Купили виллу в Тивате, не прилетая в Черногорию: три видео-просмотра, проверка юриста, сделка по доверенности. Первый раз увидели дом уже своим»</p><cite>Анна и Михаил · вилла «Ливада»</cite></blockquote>
-  <figure class="f2"><img src="img/p7.webp" alt="Вилла на склоне" loading="lazy" data-parallax=".12"></figure>
+<!-- Как мы работаем: реальная последовательность -->
+<section class="how wrap" id="how">
+  <h2 class="h2">Как проходит покупка</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><h3>Подбор</h3><p>Короткий разговор о том, как вы хотите жить. Через неделю — видео-просмотры, затем поездка на два-три дня с трансфером.</p></li>
+    <li><span class="n">2</span><h3>Проверка</h3><p>Юрист проверяет землю, разрешения на строительство и обременения — до того, как вы внесёте задаток.</p></li>
+    <li><span class="n">3</span><h3>Сделка</h3><p>Нотариус, присяжный переводчик, открытие счёта, регистрация права. Можно по доверенности, не прилетая.</p></li>
+    <li><span class="n">4</span><h3>Управление</h3><p>Сдаём виллу в сезон, следим за домом зимой и раз в месяц присылаем отчёт с фотографиями.</p></li>
+  </ol>
 </section>
 
-<!-- КОНТАКТ -->
+<!-- Отзыв -->
+<section class="quote">
+  <figure class="q-img"><img src="img/rock.webp" alt="Старый город Будвы на закате" loading="lazy" id="qimg"></figure>
+  <blockquote class="q-b wrap">
+    <p>«Купили виллу в Тивате, не прилетая в Черногорию: три видео-просмотра, проверка юриста, сделка по доверенности. Впервые увидели дом, когда он уже был нашим.»</p>
+    <footer>Анна и Михаил, вилла «Ливада»</footer>
+  </blockquote>
+</section>
+
+<!-- Консультация -->
 <section class="contact" id="contact">
-  <div class="ct-l"><img src="img/p6.webp" alt="" loading="lazy"><div class="ct-in"><p class="cap">Консультация</p><h2 class="h2" data-split>Расскажите, каким вы видите свой дом</h2><p data-up>Ответим в течение дня и пришлём подборку, включая объекты, которых нет на сайте.</p></div></div>
-  <div class="ct-r">
-    <form id="f" novalidate>
-      <label class="fl"><input required placeholder=" "><span>Имя*</span></label>
-      <label class="fl"><input required placeholder=" "><span>Телефон или WhatsApp*</span></label>
-      <label class="fl sel"><select id="fObj"><option>Пока не выбрал(а) виллу</option></select><span>Вилла</span></label>
-      <label class="fl"><textarea rows="3" placeholder=" "></textarea><span>Бюджет, сроки, пожелания</span></label>
-      <button class="bigbtn" type="submit" data-mag>Отправить запрос <i>→</i></button>
+  <div class="wrap ct">
+    <div class="ct-l">
+      <h2 class="h2">Расскажите, каким вы видите свой дом</h2>
+      <p>Ответим в течение рабочего дня и пришлём подборку, включая дома, которых нет на сайте.</p>
+      <dl class="ct-d">
+        <div><dt>Телефон и WhatsApp</dt><dd><a href="tel:+38200000000">+382 00 000 000</a></dd></div>
+        <div><dt>Офис</dt><dd>Тиват, Порто-Монтенегро<br>Пн–Сб, 9:00–19:00</dd></div>
+      </dl>
+    </div>
+    <form class="ct-f" id="form" novalidate>
+      <label class="fl"><span>Имя</span><input name="n" autocomplete="name" required></label>
+      <label class="fl"><span>Телефон или WhatsApp</span><input name="p" type="tel" autocomplete="tel" required></label>
+      <label class="fl"><span>Вилла</span><select id="fv" name="v"><option value="">Пока не выбрали</option></select></label>
+      <label class="fl"><span>Бюджет, сроки, пожелания</span><textarea name="t" rows="3"></textarea></label>
+      <button class="btn" type="submit">Отправить запрос</button>
+      <p class="fm" id="fm" role="status" aria-live="polite"></p>
     </form>
-    <div class="ok" id="ok" hidden><p class="cap">Спасибо</p><h3>Запрос получен</h3><p>Персональный менеджер свяжется с вами в течение рабочего дня.</p></div>
   </div>
 </section>
 </main>
 
-<footer class="ft">
-  <a class="ft-big" href="#top" aria-label="Наверх"><span>ADRIA</span><i class="ft-line"></i></a>
-  <div class="ft-r"><span>© 2026 ADRIA Estates · Тиват, Черногория</span><span>Пн–Сб 9:00–19:00</span><span>Демо-проект студии noise. Компания вымышленная.</span></div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="#top">ADRIA<span>Estates</span></a>
+    <p>Демо-проект студии noise. Компания вымышленная. <a href="img/CREDITS.txt">Фото: авторы и лицензии</a></p>
+  </div>
 </footer>
 
-<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mt" hidden>
-  <div class="md-in"><button class="x" id="mx" aria-label="Закрыть">×</button><div class="md-g"><div class="gal" id="mg"></div><div class="inf" id="mi"></div></div></div>
+<!-- Карточка виллы -->
+<div class="dr" id="dr" hidden>
+  <div class="dr-bg" id="drbg"></div>
+  <aside class="dr-p" id="drp" role="dialog" aria-modal="true" aria-labelledby="drt">
+    <button class="dr-x" id="drx" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.4"/></svg>
+    </button>
+    <div id="drc"></div>
+  </aside>
 </div>
 
-<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/SplitText.min.js"></script><script src="js/lenis.min.js"></script>
-<script src="js/kit.js?v=4"></script>
-<script src="app.js?v=2"></script>
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/lenis.min.js"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

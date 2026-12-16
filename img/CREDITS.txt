@@ -1,10 +1,12 @@
-Фото: CC0 / public domain (StockSnap, WordPress Photo Directory, Wikimedia Commons через Openverse). Атрибуция не требуется.
+Фото: Wikimedia Commons под лицензиями CC BY / CC BY-SA (автор и лицензия указаны) и CC0. Изображения уменьшены и переконвертированы в WebP.
 
-p0.webp  Pool Backyard — Vita Vilcina (stocksnap, cc0) https://stocksnap.io/photo/pool-backyard-8512A55AD8
-p1.webp  Furniture Patio — World Travel Adventures (stocksnap, cc0) https://stocksnap.io/photo/furniture-patio-KOIAWLY3SU
-p2.webp  A large, clear swimming pool extends along a row of white buildings with brown tiled roofs, surrounded by lush green trees and plants. The sky is overcast, with some clouds visible. — mujuonly (wordpress, cc0) https://wordpress.org/photos/photo/167e121243/
-p7.webp  The coast near Sutomore, Montenegro — Szombat78 (wikimedia, cc0) https://commons.wikimedia.org/w/index.php?curid=138015836
-p12.webp  Montenegro Becici beach — Liilia Moroz (wikimedia, cc0) https://commons.wikimedia.org/w/index.php?curid=80632937
-p20.webp  View of Seven Seas Lagoon from Island Tower at Disney's Polynesian Resort — BallofyaRn (wikimedia, cc0) https://commons.wikimedia.org/w/index.php?curid=165022956
-p18.webp  A coastal scene showcasing a rocky shoreline with various sizes of dark, jagged rocks jutting out into the calm sea. The sun illuminates the scene, creating a bright and inviting atmosphere, while the gentle waves of the sea reflect the blue sky. In the distance, faint hills can be seen, adding depth to the picturesque view. — blorjo (wordpress, cc0) https://wordpress.org/photos/photo/7536aafc35/
-p6.webp  Dubrovnik beach, a water inlet between two rocky outcroppings, where the water is so clear you can see the green bottom. — Selim Doe (wordpress, cc0) https://wordpress.org/photos/photo/99964e7da2/
+edge.webp  «Villa Miragalli infinity swimminh pool.jpg» — Bruno Acampora, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Villa_Miragalli_infinity_swimminh_pool.jpg
+stefan.webp  «Sveti Stefan, Montenegro, 2014-04-18, DD 01.JPG» — Diego Delso, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Sveti_Stefan,_Montenegro,_2014-04-18,_DD_01.JPG
+villa.webp  «Rose, Luštica, Boka kotorska7.jpg» — Andrija12345678, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Rose,_Lu%C5%A1tica,_Boka_kotorska7.jpg
+terrace.webp  «Rose, Luštica, Boka kotorska4.jpg» — Andrija12345678, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Rose,_Lu%C5%A1tica,_Boka_kotorska4.jpg
+cove.webp  «Sveti Stefan Montenegro may 2021 (54).jpg» — Daniya.Mostovaya, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Sveti_Stefan_Montenegro_may_2021_(54).jpg
+haze.webp  «2024-02-09 A view of Gošići village from the hiking trail between Eraci and Radovići, Luštica peninsula.jpg» — Alexkom000, CC BY 4.0. https://commons.wikimedia.org/wiki/File:2024-02-09_A_view_of_Go%C5%A1i%C4%87i_village_from_the_hiking_trail_between_Eraci_and_Radovi%C4%87i,_Lu%C5%A1tica_peninsula.jpg
+rock.webp  «Old Town Budva, Montenegro.jpg» — otrow_photography, CC0. https://commons.wikimedia.org/wiki/File:Old_Town_Budva,_Montenegro.jpg
+residence.webp  «Porto Montenegro, summer 2019 03.jpg» — Miomir Magdevski, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Porto_Montenegro,_summer_2019_03.jpg
+przno.webp  «Pržno, Montenegro - panoramio (7).jpg» — Сергей Наруков, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Pr%C5%BEno,_Montenegro_-_panoramio_(7).jpg
+tivat.webp  «Tivat, Montenegro, Boko Kotor Bay and Porto Montenegro at sunset.jpg» — Корнет Кларнет, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tivat,_Montenegro,_Boko_Kotor_Bay_and_Porto_Montenegro_at_sunset.jpg
