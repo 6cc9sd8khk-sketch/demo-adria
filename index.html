@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/edge.webp">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -42,14 +42,20 @@
 
 <!-- Коротко о компании -->
 <section class="about wrap">
-  <p class="about-l">ADRIA Estates с 2014 года. Тиват, Черногория.</p>
+  <figure class="ab-img"><img src="img/terrace.webp" alt="Терраса с видом на залив и горы" loading="lazy"><figcaption>Терраса виллы «Ливада», Тиват</figcaption></figure>
   <div class="about-r">
-    <p>Показываем дома лично или по видео, сопровождаем сделку у нотариуса, помогаем с ВНЖ на основании недвижимости и берём виллу в управление, когда вы уезжаете.</p>
+    <p class="about-l">ADRIA Estates с 2014 года. Тиват, Черногория.</p>
+    <p class="ab-t">Показываем дома лично или по видео, сопровождаем сделку у нотариуса, помогаем с ВНЖ на основании недвижимости и берём виллу в управление, когда вы уезжаете.</p>
     <dl class="facts">
       <div><dt>190</dt><dd>закрытых сделок</dd></div>
       <div><dt>12 лет</dt><dd>на побережье</dd></div>
       <div><dt>0 €</dt><dd>комиссии для покупателя</dd></div>
     </dl>
+    <ul class="ab-s">
+      <li>Говорим по-русски, по-английски и по-сербски</li>
+      <li>Свой юрист и присяжный переводчик</li>
+      <li>Офис в Порто-Монтенегро, приезжайте на кофе</li>
+    </ul>
   </div>
 </section>
 
@@ -95,9 +101,27 @@
   </div>
 </section>
 
+<!-- Жизнь на побережье -->
+<section class="life wrap" id="life">
+  <div class="lf-h">
+    <h2 class="h2">Обычный вторник на побережье</h2>
+    <p class="lead">Мы продаём не квадратные метры, а то, как вы будете здесь жить. Вот что рядом с нашими виллами.</p>
+  </div>
+  <div class="lf-g">
+    <figure class="l1"><img src="img/lunch.webp" alt="Ресторан под соснами на берегу залива" loading="lazy"><figcaption>Обед под соснами в Розе — 4 минуты от «Каменной гавани»</figcaption></figure>
+    <figure class="l2"><img src="img/pines.webp" alt="Каменный причал и сосны у прозрачной воды" loading="lazy"><figcaption>Утреннее купание с причала</figcaption></figure>
+    <figure class="l3"><img src="img/yacht.webp" alt="Яхты у причала марины" loading="lazy"><figcaption>Марина Порто-Монтенегро: место для лодки до 15 м</figcaption></figure>
+    <figure class="l4"><img src="img/rose.webp" alt="Набережная рыбацкой деревни Розе с каменными домами" loading="lazy"><figcaption>Набережная Розе: 40 жителей зимой и тишина</figcaption></figure>
+  </div>
+</section>
+
 <!-- Как мы работаем: реальная последовательность -->
 <section class="how wrap" id="how">
-  <h2 class="h2">Как проходит покупка</h2>
+  <div class="how-l">
+    <h2 class="h2">Как проходит покупка</h2>
+    <p class="lead">От первого звонка до ключей — обычно два-три месяца. Прилетать можно один раз или ни разу.</p>
+    <figure class="how-img"><img src="img/blue.webp" alt="Каменный дом с голубыми ставнями" loading="lazy"></figure>
+  </div>
   <ol class="steps">
     <li><span class="n">1</span><h3>Подбор</h3><p>Короткий разговор о том, как вы хотите жить. Через неделю — видео-просмотры, затем поездка на два-три дня с трансфером.</p></li>
     <li><span class="n">2</span><h3>Проверка</h3><p>Юрист проверяет землю, разрешения на строительство и обременения — до того, как вы внесёте задаток.</p></li>
@@ -157,6 +181,6 @@
 </div>
 
 <script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/lenis.min.js"></script>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
