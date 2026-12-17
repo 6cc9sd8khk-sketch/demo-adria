@@ -105,7 +105,8 @@ const st=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'bottom 
 st.to('#hzt',{yPercent:-58,ease:'power2.in',duration:1},0)
   .to('#hzb',{yPercent:46,ease:'power2.in',duration:1},0)
   .to('#hin',{opacity:0,duration:.35},.1)
-  .to('.gap-t',{opacity:1,duration:.3},.45)
+  .to('#hline',{scaleX:0,transformOrigin:'50% 50%',ease:'power2.in',duration:.3},.25)
+  .to('.gap-t',{opacity:1,duration:.3},.55)
   .to({},{duration:.35});
 
 /* отзыв: лёгкий параллакс */
