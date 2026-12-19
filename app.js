@@ -54,9 +54,9 @@ function cr(pts){let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=0;i<pts.length-1;i
 const TN=[['Херцег-Нови','hn',12,-8],['Пераст','pe',-12,-10],['Рисан','ri',10,4],['Котор','ko',10,6],['Тиват','ti',12,-6],['Розе','ro',10,22],['Радовичи','ra',12,-9],['Будва','bu',-12,-6],['Свети-Стефан','ss',12,18],['Петровац','pv',10,4]];
 svg.innerHTML=`<defs><clipPath id="sc"><path d="${C.land}" clip-rule="evenodd"/></clipPath>
   <mask id="rm" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><path id="rmP" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></mask></defs>
-  <rect width="${W}" height="${H}" fill="#e8d7a4"/>
-  <path d="${C.land}" fill="#f1f5f3" fill-rule="evenodd"/>
-  <path d="${C.land}" fill="none" stroke="#c5dde6" stroke-width="26" clip-path="url(#sc)"/>
+  <rect width="${W}" height="${H}" style="fill:var(--c-land)"/>
+  <path d="${C.land}" style="fill:var(--c-sea)" fill-rule="evenodd"/>
+  <path d="${C.land}" fill="none" style="stroke:var(--c-shoal)" stroke-width="26" clip-path="url(#sc)"/>
   ${C.iso.map((d,i)=>`<path class="c-iso i${i+1}" d="${d}"/>`).join('')}
   <path class="c-coast" d="${C.land}"/>
   <g>${C.snd.map(([x,y,v])=>`<text class="c-snd" x="${x}" y="${y}">${v}</text>`).join('')}</g>
@@ -66,7 +66,7 @@ svg.innerHTML=`<defs><clipPath id="sc"><path d="${C.land}" clip-rule="evenodd"/>
   <text class="c-wn" x="${X(18.47)}" y="${Y(42.425)}" style="--fs:13px">Херцегновский залив</text>
   <g>${TN.map(([n,k,dx,dy])=>`<g class="sc" data-x="${C.pts[k][0]}" data-y="${C.pts[k][1]}"><circle r="3.5" class="c-tn-d"/><text class="c-tn" x="${dx}" y="${dy}" text-anchor="${dx<0?'end':'start'}" style="font-size:14px">${n}</text></g>`).join('')}</g>
   <g class="sc" data-x="${C.pts.ap[0]}" data-y="${C.pts.ap[1]}"><path class="c-ap" d="M-9 0h18M0-9v18M-5-4l5-5 5 5"/><text class="c-tn" x="12" y="16" style="font-size:12px">Аэропорт Тиват</text></g>
-  <g class="c-rose" transform="translate(${X(18.5)} ${Y(42.27)})"><circle r="46"/><circle r="38" stroke-dasharray="2 4"/><line x1="0" y1="-58" x2="0" y2="58"/><line x1="-58" y1="0" x2="58" y2="0"/><path d="M0-56 7 0 0 56-7 0Z" fill="#b0157a" stroke="none"/><text x="0" y="-64" text-anchor="middle">N</text></g>
+  <g class="c-rose" transform="translate(${X(18.5)} ${Y(42.27)})"><circle r="46"/><circle r="38" stroke-dasharray="2 4"/><line x1="0" y1="-58" x2="0" y2="58"/><line x1="-58" y1="0" x2="58" y2="0"/><path d="M0-56 7 0 0 56-7 0Z" style="fill:var(--c-mark)" stroke="none"/><text x="0" y="-64" text-anchor="middle">N</text></g>
   <path id="route" class="c-route" d="${cr(C.route)}" mask="url(#rm)"/>
   <g id="boat" class="c-boat"><path d="M-9 6 0-11 9 6Z"/></g>
   <g id="vms">${V.map(v=>`<g class="c-vm" data-id="${v.id}" transform="translate(${v.x.toFixed(1)} ${v.y.toFixed(1)})"><circle r="9"/><circle class="dot" r="3.4"/><text x="${v.lx}" y="${v.ly}" text-anchor="${v.anc||'start'}" style="font-size:15px">${v.n.replace('Дом капитана ','')}</text></g>`).join('')}</g>`;
