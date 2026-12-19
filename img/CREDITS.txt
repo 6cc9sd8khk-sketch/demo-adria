@@ -1,17 +1,17 @@
 Фото: Wikimedia Commons под лицензиями CC BY / CC BY-SA (автор и лицензия указаны) и CC0. Изображения уменьшены и переконвертированы в WebP.
 
 edge.webp  «Villa Miragalli infinity swimminh pool.jpg» — Bruno Acampora, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Villa_Miragalli_infinity_swimminh_pool.jpg
-stefan.webp  «Sveti Stefan, Montenegro, 2014-04-18, DD 01.JPG» — Diego Delso, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Sveti_Stefan,_Montenegro,_2014-04-18,_DD_01.JPG
 villa.webp  «Rose, Luštica, Boka kotorska7.jpg» — Andrija12345678, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Rose,_Lu%C5%A1tica,_Boka_kotorska7.jpg
 terrace.webp  «Rose, Luštica, Boka kotorska4.jpg» — Andrija12345678, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Rose,_Lu%C5%A1tica,_Boka_kotorska4.jpg
 cove.webp  «Sveti Stefan Montenegro may 2021 (54).jpg» — Daniya.Mostovaya, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Sveti_Stefan_Montenegro_may_2021_(54).jpg
 haze.webp  «2024-02-09 A view of Gošići village from the hiking trail between Eraci and Radovići, Luštica peninsula.jpg» — Alexkom000, CC BY 4.0. https://commons.wikimedia.org/wiki/File:2024-02-09_A_view_of_Go%C5%A1i%C4%87i_village_from_the_hiking_trail_between_Eraci_and_Radovi%C4%87i,_Lu%C5%A1tica_peninsula.jpg
-rock.webp  «Old Town Budva, Montenegro.jpg» — otrow_photography, CC0. https://commons.wikimedia.org/wiki/File:Old_Town_Budva,_Montenegro.jpg
 residence.webp  «Porto Montenegro, summer 2019 03.jpg» — Miomir Magdevski, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Porto_Montenegro,_summer_2019_03.jpg
 przno.webp  «Pržno, Montenegro - panoramio (7).jpg» — Сергей Наруков, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Pr%C5%BEno,_Montenegro_-_panoramio_(7).jpg
-tivat.webp  «Tivat, Montenegro, Boko Kotor Bay and Porto Montenegro at sunset.jpg» — Корнет Кларнет, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tivat,_Montenegro,_Boko_Kotor_Bay_and_Porto_Montenegro_at_sunset.jpg
 pines.webp  «Rose, Luštica, Boka kotorska6.jpg» — Andrija12345678, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Rose,_Lu%C5%A1tica,_Boka_kotorska6.jpg
 lunch.webp  «Rose, Luštica, Boka kotorska5.jpg» — Andrija12345678, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Rose,_Lu%C5%A1tica,_Boka_kotorska5.jpg
 rose.webp  «Rose, Luštica, Boka kotorska2.jpg» — Andrija12345678, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Rose,_Lu%C5%A1tica,_Boka_kotorska2.jpg
 blue.webp  «Rose, Luštica, Boka kotorska.jpg» — Andrija12345678, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Rose,_Lu%C5%A1tica,_Boka_kotorska.jpg
 yacht.webp  «Yacht Marina Wonder in Kotor, September 2022 04.jpg» — Calistemon, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Yacht_Marina_Wonder_in_Kotor,_September_2022_04.jpg
+
+
+Карта побережья построена в коде по береговой линии OpenStreetMap: © участники OpenStreetMap, лицензия ODbL (https://www.openstreetmap.org/copyright). Глубины на карте условные, для навигации не годятся.
